@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050510;
+  --foreground: #e0e0ff;
+  --puyo-red:    #ff3355;
+  --puyo-green:  #33ff77;
+  --puyo-blue:   #3388ff;
+  --puyo-yellow: #ffdd22;
+  --board-bg:    rgba(10, 10, 30, 0.7);
+  --board-border: rgba(100, 120, 255, 0.25);
 }
 
 @theme inline {
@@ -12,15 +18,33 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  overflow: hidden;
+}
+
+@keyframes chainFloat {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  15%  { opacity: 1; transform: translate(-50%, calc(-50% - 8px)) scale(1.15); }
+  80%  { opacity: 1; transform: translate(-50%, calc(-50% - 40px)) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - 60px)) scale(0.9); }
+}
+
+@keyframes scorePopIn {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gameOver {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes levelFlash {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.7; }
+  100% { opacity: 0; }
 }

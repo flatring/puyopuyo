@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx create-next-app@latest *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(git config *)",
+      "Bash(vercel --version)",
+      "Bash(gh auth *)",
+      "Bash(git add *)"
+    ]
+  }
+}
