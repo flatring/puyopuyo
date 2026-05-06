@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ぷよぷよ
 
-## Getting Started
+モダンな UI/UX で実装した落ちものパズルゲーム。
 
-First, run the development server:
+**Play now**: https://puyopuyo-drab.vercel.app
+
+## 機能
+
+- 6列 × 12行のボードで遊べるぷよぷよ
+- 連鎖計算・スコアシステム（連鎖ボーナス・色ボーナス）
+- ゴーストぷよ（落下先プレビュー）
+- キーボード操作 / タッチ操作（モバイル対応）
+- ダークテーマ + グラスモーフィズム / ネオン発光演出
+- ハイスコアの localStorage 保存
+
+## 操作方法
+
+| キー | 操作 |
+|------|------|
+| `←` / `→` | 左右移動 |
+| `↑` | 時計回り回転 |
+| `Z` | 反時計回り回転 |
+| `↓` | ソフトドロップ |
+| `Space` | ハードドロップ |
+
+モバイルではスワイプ・タップ操作に対応。
+
+## 技術スタック
+
+- **Next.js 16** (App Router) / **React 19** / **TypeScript 5**
+- **Tailwind CSS 4**
+- ゲームロジックは `app/_lib/game/` に純粋 TypeScript で実装し、React と分離
+
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## デプロイ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+vercel --prod
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## リポジトリ
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+https://github.com/flatring/puyopuyo
